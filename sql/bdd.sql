@@ -52,7 +52,7 @@ INSERT INTO Joueur VALUES
 ('LIC006','Richard','Adam','Batteur','Actif','2003-09-17',182,77),
 ('LIC007','Durand','Zoé','Attrapeur','Actif','2006-04-05',160,52),
 ('LIC008','Leroy','Tom','Poursuiveur','Actif','2005-08-26',175,70),
-('LIC009','Moreau','Jade','Batteur','Blessé','2004-12-12',170,64),
+('LIC009','Moreau','Jade','Batteur','Blesse','2004-12-12',170,64),
 ('LIC010','Simon','Lucas','Gardien','Suspendu','2003-02-19',188,85),
 ('LIC011','Laurent','Emma','Attrapeur','Absent','2005-06-08',163,55);
 
