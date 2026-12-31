@@ -1,7 +1,14 @@
 <?php
+/// Partir du dossier joueurs pour descendre dans lib (le . colle les deux textes)
+/// Pour que le chemin reste juste pour le binôme, où que soit installé le projet
+
+/// Connexion à la base (crée la variable $linkpdo)
 require __DIR__ . '/../lib/connexion.php';
+
+/// Fonctions SQL sur les joueurs
 require __DIR__ . '/../lib/joueurs.php';
 
+/// Récupérer tous les joueurs dans un tableau
 $joueurs = getJoueurs($linkpdo);
 ?>
 
@@ -13,14 +20,18 @@ $joueurs = getJoueurs($linkpdo);
 </head>
 <body>
     <h1>Liste des joueurs</h1>
+    <p><a href="ajouterJoueur.php">Ajouter un joueur</a></p>
+
     <table border="1">
+        <?php // Ligne d'en-tête : les titrezs des colonnes ?>
         <tr>
             <th>Licence</th><th>Nom</th><th>Prénom</th><th>Poste</th><th>Statut</th>
             <th>Naissance</th><th>Taille (cm)</th><th>Poids (kg)</th>
         </tr>
-        <?php foreach ($joueurs as $data) { ?>
+        <?php // Une ligne par joueur : $data contient le joueur en cours ?>
+        <?php foreach ($joueurs as $data) { ?>  <!-- `<?= ... ?>` est un raccourci pour `echo` -->
         <tr>
-            <td><?= htmlspecialchars($data['numLicence']) ?></td>
+            <td><?= htmlspecialchars($data['numLicence']) ?></td>  <!-- htmlspecialchars empêche qu'un texte saisi soit interprété comme du HTML -->
             <td><?= htmlspecialchars($data['nom']) ?></td>
             <td><?= htmlspecialchars($data['prenom']) ?></td>
             <td><?= $data['poste'] ?></td>
@@ -29,7 +40,7 @@ $joueurs = getJoueurs($linkpdo);
             <td><?= $data['taille'] ?></td>
             <td><?= $data['poids'] ?></td>
         </tr>
-        <?php } ?>
+        <?php } // fin de la boucle ?>
     </table>
 </body>
 </html>

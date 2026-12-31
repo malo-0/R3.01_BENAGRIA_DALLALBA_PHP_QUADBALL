@@ -17,9 +17,10 @@ Création du MCD, validé par Monsieur PIQUE
 5. Ouvrir http://localhost/Projet_PHP/joueurs/listeJoueurs.php
 
 ## Organisation
-- `lib/connexion.php` : connexion à la base avec PDO
-- `lib/config.php` : identifiants personnels (ignoré par Git)
-- `lib/joueurs.php` : fonctions SQL sur les joueurs
+- `lib` : library où sont rangées les fonctions qui sont réutilisables
+  - `lib/connexion.php` : connexion à la base avec PDO
+  - `lib/config.php` : identifiants personnels (ignoré par Git)
+  - `lib/joueurs.php` : fonctions SQL sur les joueurs
 - `joueurs/` : pages affichées à l'utilisateur
 - `sql/bdd.sql` : structure de la base et jeu de données
 
