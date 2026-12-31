@@ -29,7 +29,7 @@ CREATE TABLE COMMENTAIRE (
     dateCommentaire DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     texte           TEXT NOT NULL,
     PRIMARY KEY (idCommentaire, numLicence),
-    FOREIGN KEY (numLicence) REFERENCES Joueur(numLicence) ON DELETE CASCADE
+    FOREIGN KEY (numLicence) REFERENCES JOUEUR(numLicence) ON DELETE CASCADE
 );
 
 CREATE TABLE PARTICIPER (
@@ -39,39 +39,73 @@ CREATE TABLE PARTICIPER (
     posteOccupe ENUM('Gardien', 'Poursuiveur', 'Batteur', 'Attrapeur') NOT NULL,
     evaluation  INT CHECK (evaluation BETWEEN 1 AND 5),    -- vide avant le match
     PRIMARY KEY (numLicence, idRencontre),
-    FOREIGN KEY (numLicence) REFERENCES Joueur(numLicence),
-    FOREIGN KEY (idRencontre) REFERENCES Rencontre(idRencontre)
+    FOREIGN KEY (numLicence) REFERENCES JOUEUR(numLicence),
+    FOREIGN KEY (idRencontre) REFERENCES RENCONTRE(idRencontre)
 );
 
-INSERT INTO Joueur VALUES
-('LIC001','Dupont','Léa','Poursuiveur','Actif','2005-03-14',168,60),
-('LIC002','Martin','Hugo','Gardien','Actif','2004-07-02',185,80),
-('LIC003','Bernard','Inès','Poursuiveur','Actif','2006-01-21',172,63),
-('LIC004','Petit','Noah','Poursuiveur','Actif','2005-11-09',178,72),
-('LIC005','Robert','Chloé','Batteur','Actif','2004-05-30',165,58),
-('LIC006','Richard','Adam','Batteur','Actif','2003-09-17',182,77),
-('LIC007','Durand','Zoé','Attrapeur','Actif','2006-04-05',160,52),
-('LIC008','Leroy','Tom','Poursuiveur','Actif','2005-08-26',175,70),
-('LIC009','Moreau','Jade','Batteur','Blesse','2004-12-12',170,64),
-('LIC010','Simon','Lucas','Gardien','Suspendu','2003-02-19',188,85),
-('LIC011','Laurent','Emma','Attrapeur','Absent','2005-06-08',163,55);
+-- Les 4 derniers (LIC013 à LIC016) n'ont aucune participation pour tester la suppression
+INSERT INTO JOUEUR VALUES
+('LIC001', 'Potter',     'Harry',     'Attrapeur',  'Actif',    '1980-07-31', 175, 68),
+('LIC002', 'Weasley',    'Ron',       'Gardien',    'Actif',    '1980-03-01', 185, 76),
+('LIC003', 'Bell',       'Katie',     'Poursuiveur','Actif',    '1978-11-15', 168, 59),
+('LIC004', 'Spinnet',    'Alicia',    'Poursuiveur','Actif',    '1978-05-04', 170, 61),
+('LIC005', 'Johnson',    'Angelina',  'Poursuiveur','Actif',    '1977-10-24', 172, 62),
+('LIC006', 'Weasley',    'Fred',      'Batteur',    'Actif',    '1978-04-01', 178, 74),
+('LIC007', 'Weasley',    'George',    'Batteur',    'Blesse',   '1978-04-01', 178, 74),
+('LIC008', 'Weasley',    'Ginny',     'Poursuiveur','Actif',    '1981-08-11', 165, 55),
+('LIC009', 'Malefoy',    'Drago',     'Attrapeur',  'Suspendu', '1980-06-05', 180, 70),
+('LIC010', 'Chang',      'Cho',       'Attrapeur',  'Absent',   '1979-09-07', 166, 54),
+('LIC011', 'Diggory',    'Cedric',    'Attrapeur',  'Actif',    '1977-10-01', 183, 77),
+('LIC012', 'Wood',       'Olivier',   'Gardien',    'Actif',    '1976-08-12', 182, 79),
+-- Sans aucune rencontre (tests suppression / composition)
+('LIC013', 'Granger',    'Hermione',  'Poursuiveur','Actif',    '1979-09-19', 165, 54),
+('LIC014', 'Lovegood',   'Luna',      'Attrapeur',  'Absent',   '1981-02-13', 167, 52),
+('LIC015', 'Londubat',   'Neville',   'Batteur',    'Blesse',   '1980-07-30', 177, 73),
+('LIC016', 'Rogue',      'Severus',   'Gardien',    'Suspendu', '1960-01-09', 186, 82);
 
--- un match joué et un match à venir
-INSERT INTO Rencontre VALUES
-(1,'2026-12-12 14:00','Toulouse Quidditch','Domicile','1 rue du Stade, 31000 Toulouse','Victoire',TRUE),
-(2,'2027-01-16 15:00','Caracals Lyon Quadball','Exterieur','8 avenue des Sports, 33000 Bordeaux',NULL,FALSE);
+-- Rencontres :
+-- 1 : match passé, feuille validée, résultat renseigné (notes présentes)
+-- 2 : match passé, résultat NULL (pour tester "Saisir le résultat d'un match joué")
+-- 3 & 4 : matchs à venir (pour tester composition, modif, suppression, vérif effectif)
+INSERT INTO RENCONTRE VALUES
+(1, '2026-11-14 14:30:00', 'Serpentard HC',      'Domicile',  'Terrain de Quidditch de Poudlard, Écosse', 'Victoire', TRUE),
+(2, '2026-12-19 16:00:00', 'Serdaigle Quidditch', 'Exterieur', 'Stade Nord de Poudlard, Écosse',           NULL,       TRUE),
+(3, '2027-02-06 15:00:00', 'Poufsouffle Club',    'Domicile',  'Terrain de Quidditch de Poudlard, Écosse', NULL,       FALSE),
+(4, '2027-03-20 17:00:00', 'Puddlemere United',   'Exterieur', 'Stade de Puddlemere, Angleterre',          NULL,       FALSE);
 
--- feuille du match joué : 7 titulaires et 1 remplaçant
-INSERT INTO Participer VALUES
-('LIC001',1,TRUE,'Poursuiveur',4),
-('LIC002',1,TRUE,'Gardien',5),
-('LIC003',1,TRUE,'Poursuiveur',3),
-('LIC004',1,TRUE,'Poursuiveur',4),
-('LIC005',1,TRUE,'Batteur',3),
-('LIC006',1,TRUE,'Batteur',4),
-('LIC007',1,TRUE,'Attrapeur',5),
-('LIC008',1,FALSE,'Poursuiveur',2);
+-- Match 1 : 7 titulaires + 1 remplaçant (évaluations renseignées)
+INSERT INTO PARTICIPER VALUES
+('LIC012', 1, TRUE,  'Gardien',     5),
+('LIC003', 1, TRUE,  'Poursuiveur', 4),
+('LIC004', 1, TRUE,  'Poursuiveur', 4),
+('LIC005', 1, TRUE,  'Poursuiveur', 5),
+('LIC006', 1, TRUE,  'Batteur',     4),
+('LIC007', 1, TRUE,  'Batteur',     3),
+('LIC001', 1, TRUE,  'Attrapeur',   5),
+('LIC008', 1, FALSE, 'Poursuiveur', 4);
 
-INSERT INTO Commentaire (numLicence, texte) VALUES
-('LIC001','Très bonne vision du jeu.'),
-('LIC009','Entorse à la cheville, à revoir dans un mois.');
+-- Match 2 : match joué sans résultat encore saisi (évaluations partielles / à compléter)
+INSERT INTO PARTICIPER VALUES
+('LIC002', 2, TRUE,  'Gardien',     3),
+('LIC003', 2, TRUE,  'Poursuiveur', 4),
+('LIC005', 2, TRUE,  'Poursuiveur', 4),
+('LIC008', 2, TRUE,  'Poursuiveur', 5),
+('LIC006', 2, TRUE,  'Batteur',     3),
+('LIC011', 2, TRUE,  'Attrapeur',   4),
+('LIC001', 2, FALSE, 'Attrapeur',   NULL);
+
+-- Match 3 : feuille en cours de préparation (non validée, pas d'évaluation)
+INSERT INTO PARTICIPER VALUES
+('LIC002', 3, TRUE,  'Gardien',     NULL),
+('LIC003', 3, TRUE,  'Poursuiveur', NULL),
+('LIC008', 3, TRUE,  'Poursuiveur', NULL),
+('LIC006', 3, TRUE,  'Batteur',     NULL),
+('LIC001', 3, TRUE,  'Attrapeur',   NULL);
+
+INSERT INTO COMMENTAIRE (numLicence, texte) VALUES
+('LIC001', 'Réflexes exceptionnels sur le Vif d''or, très bon capitaine.'),
+('LIC002', 'Manque parfois de confiance sous la pluie, mais progresse.'),
+('LIC007', 'Coup de Cognard à l''entraînement, repos conseillé.'),
+('LIC009', 'Avertissement de l''arbitre après un plaquage tardif.'),
+('LIC010', 'Absence signalée pour révisions de BUSE.'),
+('LIC013', 'Pas encore intégrée au groupe, excellente analyse tactique.');
