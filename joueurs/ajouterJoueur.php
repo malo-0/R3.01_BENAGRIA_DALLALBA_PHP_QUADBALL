@@ -31,7 +31,7 @@ if (!empty($_POST)) {
             );
 
             try {
-                ajouterJoueur($linkpdo, $joueur);
+                ajouterJoueur($linkpdo, $joueurAModifier);
                 // Redirection vers la liste, puis arrêt du script
                 header('Location: listeJoueurs.php');
                 exit;
@@ -54,7 +54,7 @@ if (!empty($_POST)) {
     <h1>Ajouter un joueur</h1>
     <p><?= $erreur ?></p>
 
-    <?php // Sans "action", le formulaire est envoyé à cette même page ?>
+    <?php // Sans action, le formulaire est envoyé à cette même page ?>
     <form method="post">
         <p>Licence : <input type="text" name="numLicence" maxlength="20" required></p>
         <p>Nom : <input type="text" name="nom" maxlength="50" required></p>

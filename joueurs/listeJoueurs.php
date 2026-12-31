@@ -21,27 +21,46 @@ $joueurs = getJoueurs($linkpdo);
     <h1>Liste des joueurs</h1>
     <p><a href="ajouterJoueur.php">Ajouter un joueur</a></p>
 
-    <table border="1">
-        <?php // Ligne d'en-tête : les titres des colonnes ?>
-        <tr>
-            <th>Licence</th><th>Nom</th><th>Prénom</th><th>Poste</th><th>Statut</th>
-            <th>Naissance</th><th>Taille (cm)</th><th>Poids (kg)</th>
-        </tr>
+        <table>
 
-        <?php // Une ligne par joueur : $data contient le joueur en cours ?>
-        <?php foreach ($joueurs as $data) { ?>
-        <tr>
-            <?php // htmlspecialchars : affiche le texte saisi sans l'interpréter comme du HTML ?>
-            <td><?= htmlspecialchars($data['numLicence']) ?></td>
-            <td><?= htmlspecialchars($data['nom']) ?></td>
-            <td><?= htmlspecialchars($data['prenom']) ?></td>
-            <td><?= $data['poste'] ?></td>
-            <td><?= $data['statut'] ?></td>
-            <td><?= $data['dateNaissance'] ?></td>
-            <td><?= $data['taille'] ?></td>
-            <td><?= $data['poids'] ?></td>
-        </tr>
-        <?php } // fin de la boucle ?>
-    </table>
+            <?php // Ligne d'en-tête : les titres des colonnes ?>
+            <tr>
+                <th>Licence</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Poste</th>
+                <th>Statut</th>
+                <th>Naissance</th>
+                <th>Taille (cm)</th>
+                <th>Poids (kg)</th>
+                <th>Actions</th>
+            </tr>
+
+            <?php // Une ligne par joueur : $data contient le joueur en cours ?>
+            <?php foreach ($joueurs as $data) { ?>
+
+            <tr>
+                <?php // htmlspecialchars : affiche le texte saisi sans l'interpréter comme du HTML ?>
+                <td><?= htmlspecialchars($data['numLicence']) ?></td>
+                <td><?= htmlspecialchars($data['nom']) ?></td>
+                <td><?= htmlspecialchars($data['prenom']) ?></td>
+                <td><?= $data['poste'] ?></td>
+                <td><?= $data['statut'] ?></td>
+                <td><?= $data['dateNaissance'] ?></td>
+                <td><?= $data['taille'] ?></td>
+                <td><?= $data['poids'] ?></td>
+                <td>
+                    <?php
+                    // Num de licence du joueur de cette ligne
+                    $licenceDuJoueur = htmlspecialchars($data['numLicence']);
+                    ?>
+
+                    <a href="modifierJoueur.php?numLicence=<?= $licenceDuJoueur ?>">Modifier</a>
+                </td>
+            </tr>
+
+            <?php } // fin de la boucle ?>
+
+        </table>
 </body>
 </html>
