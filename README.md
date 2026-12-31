@@ -31,7 +31,7 @@ Tables : `Joueur`, `Rencontre` (le « Match » du MCD, mot réservé), `Particip
 
 ### Joueurs
 - [x] Lister les joueurs
-- [ ] Ajouter un joueur
+- [x] Ajouter un joueur
 - [ ] Modifier un joueur (dont son statut)
 - [ ] Supprimer un joueur (seulement s'il n'a participé à aucun match)
 
