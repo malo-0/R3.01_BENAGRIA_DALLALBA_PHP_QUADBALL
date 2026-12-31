@@ -92,7 +92,8 @@ INSERT INTO PARTICIPER VALUES
 ('LIC008', 2, TRUE,  'Poursuiveur', 5),
 ('LIC006', 2, TRUE,  'Batteur',     3),
 ('LIC011', 2, TRUE,  'Attrapeur',   4),
-('LIC001', 2, FALSE, 'Attrapeur',   NULL);
+('LIC001', 2, FALSE, 'Attrapeur',   NULL),
+('LIC007', 2, TRUE,  'Batteur',     3);
 
 -- Match 3 : feuille en cours de préparation (non validée, pas d'évaluation)
 INSERT INTO PARTICIPER VALUES
