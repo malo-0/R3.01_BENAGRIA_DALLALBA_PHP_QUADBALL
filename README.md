@@ -26,11 +26,36 @@ Création du MCD, validé par Monsieur PIQUE
 ## Base de données
 Tables : `Joueur`, `Rencontre` (le « Match » du MCD, mot réservé), `Participer`, `Commentaire`.
 
-## Avancement
-- [x] Base de données et jeu de données
+## Use Cases
+
+### Joueurs
 - [x] Lister les joueurs
-- [ ] Ajouter un joueur (à tester)
-- [ ] Modifier et supprimer un joueur
-- [ ] Gestion des matchs
-- [ ] Feuilles de match et évaluations
-- [ ] Authentification, menu et mise en forme
+- [ ] Ajouter un joueur
+- [ ] Modifier un joueur (dont son statut)
+- [ ] Supprimer un joueur (seulement s'il n'a participé à aucun match)
+
+### Matchs
+- [ ] Lister les matchs
+- [ ] Ajouter un match
+- [ ] Modifier un match à venir (pas de date dans le passé)
+- [ ] Supprimer un match à venir
+- [ ] Saisir le résultat d'un match joué
+
+### Feuille de match
+- [ ] Composer la feuille d'un match à venir (joueurs actifs, titulaires, remplaçants, postes)
+- [ ] Afficher les informations des joueurs (taille, poids, évaluations)
+- [ ] Consulter une feuille de match
+- [ ] Modifier la participation d'un joueur
+- [ ] Retirer un joueur de la feuille
+- [ ] Vérifier le nombre de joueurs avant validation
+- [ ] Empêcher la modification après le match
+
+### Évaluations
+- [ ] Noter les joueurs d'un match joué
+
+### Authentification et interface
+- [ ] Se connecter (mot de passe haché)
+- [ ] Se déconnecter
+- [ ] Protéger toutes les pages
+- [ ] Menu de navigation
+- [ ] Mise en forme CSS
