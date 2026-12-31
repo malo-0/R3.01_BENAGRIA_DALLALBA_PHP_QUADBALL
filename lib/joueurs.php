@@ -24,10 +24,27 @@ function getJoueurParLicence($linkpdo, $numLicence) {
 }
 
 // Enregistre les nouvelles informations (le numéro de licence ne change pas)
-function modifierJoueur($linkpdo, $nouvellesInfos)
-{
+function modifierJoueur($linkpdo, $nouvellesInfos) {
     $req = $linkpdo->prepare('UPDATE Joueur SET nom = :nom, prenom = :prenom, poste = :poste,
         statut = :statut, dateNaissance = :dateNaissance, taille = :taille, poids = :poids
         WHERE numLicence = :numLicence');
     $req->execute($nouvellesInfos);
 }
+
+// Compte les feuilles de match où figure un joueur
+function compterMatchsDuJoueur($linkpdo, $numLicence) {
+    $req = $linkpdo->prepare('SELECT COUNT(*) AS total FROM Participer
+        WHERE numLicence = :numLicence');
+    $req->execute(array('numLicence' => $numLicence));
+
+    $res = $req->fetch();
+
+    return $res['total'];
+}
+
+// Supprime un joueur
+function supprimerJoueur($linkpdo, $numLicence) {
+    $req = $linkpdo->prepare('DELETE FROM Joueur WHERE numLicence = :numLicence');
+    $req->execute(array('numLicence' => $numLicence));
+}
+

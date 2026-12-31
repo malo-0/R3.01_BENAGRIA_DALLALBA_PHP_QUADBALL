@@ -56,6 +56,7 @@ $joueurs = getJoueurs($linkpdo);
                     ?>
 
                     <a href="modifierJoueur.php?numLicence=<?= $licenceDuJoueur ?>">Modifier</a>
+                    <a href="supprimerJoueur.php?numLicence=<?= $licenceDuJoueur ?>">Supprimer</a>
                 </td>
             </tr>
 
