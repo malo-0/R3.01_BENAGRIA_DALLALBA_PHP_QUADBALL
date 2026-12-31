@@ -11,7 +11,7 @@ function getJoueurs($linkpdo) {
 function ajouterJoueurs($linkpdo, $joueur) {
     $req = $linkpdo->prepare('
         INSERT INTO Joueur (numLicence, nom, prenom, poste, statut, dateNaissance, taille, poids)
-        VALUES (:numLicence, :nom, :prenom, :poste, :statut, :dateNaissance, :taille, :poids)';)
+        VALUES (:numLicence, :nom, :prenom, :poste, :statut, :dateNaissance, :taille, :poids)');
     $req->execute($joueur);
 }
 

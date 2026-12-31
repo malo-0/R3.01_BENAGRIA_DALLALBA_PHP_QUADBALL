@@ -11,7 +11,6 @@ require __DIR__ . '/../lib/joueurs.php';
 /// Récupérer tous les joueurs dans un tableau
 $joueurs = getJoueurs($linkpdo);
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -23,15 +22,17 @@ $joueurs = getJoueurs($linkpdo);
     <p><a href="ajouterJoueur.php">Ajouter un joueur</a></p>
 
     <table border="1">
-        <?php // Ligne d'en-tête : les titrezs des colonnes ?>
+        <?php // Ligne d'en-tête : les titres des colonnes ?>
         <tr>
             <th>Licence</th><th>Nom</th><th>Prénom</th><th>Poste</th><th>Statut</th>
             <th>Naissance</th><th>Taille (cm)</th><th>Poids (kg)</th>
         </tr>
+
         <?php // Une ligne par joueur : $data contient le joueur en cours ?>
-        <?php foreach ($joueurs as $data) { ?>  <!-- `<?= ... ?>` est un raccourci pour `echo` -->
+        <?php foreach ($joueurs as $data) { ?>
         <tr>
-            <td><?= htmlspecialchars($data['numLicence']) ?></td>  <!-- htmlspecialchars empêche qu'un texte saisi soit interprété comme du HTML -->
+            <?php // htmlspecialchars : affiche le texte saisi sans l'interpréter comme du HTML ?>
+            <td><?= htmlspecialchars($data['numLicence']) ?></td>
             <td><?= htmlspecialchars($data['nom']) ?></td>
             <td><?= htmlspecialchars($data['prenom']) ?></td>
             <td><?= $data['poste'] ?></td>
