@@ -23,3 +23,7 @@
 /app/Config/core.php
 /app/Config/database.php
 /vendors/*
+
+# exclure config.php pour pas que le mdp de MySQL en clair
+lib/config.php
+.idea/
