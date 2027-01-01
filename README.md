@@ -43,13 +43,13 @@ Tables : `Joueur`, `Rencontre` (le « Match » du MCD, mot réservé), `Particip
 - [ ] Saisir le résultat d'un match joué
 
 ### Feuille de match
-- [ ] Composer la feuille d'un match à venir (joueurs actifs, titulaires, remplaçants, postes)
-- [ ] Afficher les informations des joueurs (taille, poids, évaluations)
-- [ ] Consulter une feuille de match
-- [ ] Modifier la participation d'un joueur
-- [ ] Retirer un joueur de la feuille
-- [ ] Vérifier le nombre de joueurs avant validation
-- [ ] Empêcher la modification après le match
+- [x] Composer la feuille d'un match à venir (joueurs actifs, titulaires, remplaçants, postes)
+- [x] Afficher les informations des joueurs (taille, poids, évaluations)
+- [x] Consulter une feuille de match
+- [x] Modifier la participation d'un joueur
+- [x] Retirer un joueur de la feuille
+- [x] Vérifier le nombre de joueurs avant validation
+- [x] Empêcher la modification après le match
 
 ### Évaluations
 - [ ] Noter les joueurs d'un match joué
