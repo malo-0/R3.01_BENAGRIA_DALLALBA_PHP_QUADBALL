@@ -18,10 +18,15 @@ Création du MCD, validé par Monsieur PIQUE
 
 ## Organisation
 - `lib` : library où sont rangées les fonctions qui sont réutilisables
-  - `lib/connexion.php` : connexion à la base avec PDO
-  - `lib/config.php` : identifiants personnels (ignoré par Git)
-  - `lib/joueurs.php` : fonctions SQL sur les joueurs
-- `joueurs/` : pages affichées à l'utilisateur
+   - `lib/connexion.php` : connexion à la base avec PDO
+   - `lib/config.php` : identifiants personnels (ignoré par Git)
+   - `lib/config_sans_mdp.php` : modèle pour créer `config.php`
+   - `lib/joueurs.php` : fonctions SQL sur les joueurs
+   - `lib/rencontres.php` : fonctions SQL sur les matchs
+   - `lib/participations.php` : fonctions SQL sur les feuilles de match
+- `joueurs/` : lister, ajouter, modifier et supprimer les joueurs
+- `rencontres/` : lister, ajouter, modifier, supprimer les matchs et saisir les résultats
+- `feuilles/` : composer et consulter les feuilles de match
 - `sql/bdd.sql` : structure de la base et jeu de données
 
 ## Base de données
