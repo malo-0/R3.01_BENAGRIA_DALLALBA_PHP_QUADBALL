@@ -52,12 +52,18 @@ $rencontres = getRencontres($linkpdo);
             </td>
             <td>
                 <?php // Match joué : on saisit le résultat. Match à venir : on peut le modifier ou le supprimer ?>
-                <?php if ($data['estPassee'] == 1) { ?>
-                    <a href="saisirResultat.php?id=<?= $data['idRencontre'] ?>">Saisir le résultat</a>
+                <?php
+                    if ($data['estPassee'] == 1) { ?>
+                        <a href="saisirResultat.php?id=<?= $data['idRencontre'] ?>">Saisir le résultat</a>
                 <?php } else { ?>
-                    <a href="modifierRencontre.php?id=<?= $data['idRencontre'] ?>">Modifier</a>
-                    <a href="supprimerRencontre.php?id=<?= $data['idRencontre'] ?>">Supprimer</a>
+                        <a href="modifierRencontre.php?id=<?= $data['idRencontre'] ?>">Modifier</a>
+                        <a href="supprimerRencontre.php?id=<?= $data['idRencontre'] ?>">Supprimer</a>
                 <?php } ?>
+
+                <?php // Lien vers la feuille, pour tous les matchs ?>
+                <a href="../feuilles/consulterFeuille.php?idRencontre=<?= $data['idRencontre'] ?>">
+                    Feuille de match
+                </a>
             </td>
         </tr>
         <?php } // fin de la boucle ?>
