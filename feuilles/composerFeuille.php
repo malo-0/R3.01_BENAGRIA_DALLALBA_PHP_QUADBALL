@@ -20,6 +20,7 @@ if ($rencontreChoisie['dateHeure'] <= $dateActuelle) {
     die('Ce match a déjà eu lieu : sa feuille ne peut plus être modifiée.');
 }
 
+$idRencontre = $rencontreChoisie['idRencontre'];
 $nomAdversaire = htmlspecialchars($rencontreChoisie['nomEquipeAdverse']);
 $listeJoueursActifs = getJoueursActifs($linkpdo);
 
@@ -30,6 +31,83 @@ $listePostes = array('Gardien', 'Poursuiveur', 'Batteur', 'Attrapeur');
 // Noms des joueurs choisis, pour le récapitulatif
 $listeTitulaires = array();
 $listeRemplacants = array();
+
+// Joueurs choisis : leur rôle et leur poste, rangés par numéro de licence
+$listeChoix = array();
+$listeErreurs = array();
+
+if (empty($_POST)) {
+
+    // Première visite : on reprend la feuille déjà enregistrée
+    foreach (getFeuilleEnregistree($linkpdo, $idRencontre) as $participation) {
+
+        $role = 'Remplacant';
+
+        if ($participation['titulaire'] == 1) {
+            $role = 'Titulaire';
+        }
+
+        $listeChoix[$participation['numLicence']] = array(
+            'role'  => $role,
+            'poste' => $participation['posteOccupe']
+        );
+    }
+
+} else {
+
+    // Formulaire envoyé : on lit les choix des joueurs actifs uniquement
+    foreach ($listeJoueursActifs as $joueurActif) {
+
+        $licence = $joueurActif['numLicence'];
+
+        if (!empty($_POST['role'][$licence])
+            && !empty($_POST['posteMatch'][$licence])
+            && in_array($_POST['role'][$licence], $listeRoles)
+            && in_array($_POST['posteMatch'][$licence], $listePostes)) {
+
+            $listeChoix[$licence] = array(
+                'role'  => $_POST['role'][$licence],
+                'poste' => $_POST['posteMatch'][$licence]
+            );
+        }
+    }
+
+    // Nombre de titulaires exigé à chaque poste
+    $nombreExige = array('Gardien' => 1, 'Poursuiveur' => 3, 'Batteur' => 2, 'Attrapeur' => 1);
+
+    // Nombre de titulaires choisis à chaque poste
+    $nombreChoisi = array('Gardien' => 0, 'Poursuiveur' => 0, 'Batteur' => 0, 'Attrapeur' => 0);
+
+    foreach ($listeChoix as $choix) {
+
+        if ($choix['role'] == 'Titulaire') {
+            $poste = $choix['poste'];
+            $nombreChoisi[$poste] = $nombreChoisi[$poste] + 1;
+        }
+    }
+
+    // On compare, poste par poste
+    foreach ($nombreExige as $poste => $nombre) {
+
+        if ($nombreChoisi[$poste] != $nombre) {
+            $listeErreurs[] = $poste . ' : ' . $nombreChoisi[$poste]
+                . ' titulaire(s) choisi(s), il en faut ' . $nombre . '.';
+        }
+    }
+
+    if (count($listeChoix) > 21) {
+        $listeErreurs[] = 'Une feuille de match contient 21 joueurs au maximum.';
+    }
+
+    // Aucune erreur : on enregistre, puis on recharge la page
+    if (empty($listeErreurs)) {
+        enregistrerFeuille($linkpdo, $idRencontre, $listeChoix);
+
+        header('Location: composerFeuille.php?idRencontre=' . $idRencontre . '&enregistre=oui');
+        exit;
+    }
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -47,6 +125,16 @@ $listeRemplacants = array();
 <body>
     <h1>Feuille de match contre <?= $nomAdversaire ?></h1>
     <p>Date : <?= $rencontreChoisie['dateHeure'] ?></p>
+
+    <?php
+        if (!empty($_GET['enregistre'])) { ?>
+            <p>La feuille de match est enregistrée.</p>
+        <?php } ?>
+
+        <?php
+        foreach ($listeErreurs as $messageErreur) { ?>
+            <p><?= $messageErreur ?></p>
+        <?php } ?>
 
     <form method="post">
 
@@ -76,21 +164,9 @@ $listeRemplacants = array();
                 $roleChoisi = '';
                 $posteChoisi = $joueurActif['poste'];
 
-                // Si le formulaire a été envoyé, on garde les choix faits
-                if (!empty($_POST['role'][$licence])) {
-                    $roleChoisi = $_POST['role'][$licence];
-                }
-
-                if (!empty($_POST['posteMatch'][$licence])
-                    && in_array($_POST['posteMatch'][$licence], $listePostes)) {
-                    $posteChoisi = $_POST['posteMatch'][$licence];
-                }
-
-                // On range le joueur dans le récapitulatif
-                if ($roleChoisi == 'Titulaire') {
-                    $listeTitulaires[] = $nomComplet . ' (' . $posteChoisi . ')';
-                } elseif ($roleChoisi == 'Remplacant') {
-                    $listeRemplacants[] = $nomComplet . ' (' . $posteChoisi . ')';
+                if (!empty($listeChoix[$licence])) {
+                    $roleChoisi = $listeChoix[$licence]['role'];
+                    $posteChoisi = $listeChoix[$licence]['poste'];
                 }
             ?>
 
@@ -150,21 +226,5 @@ $listeRemplacants = array();
     <p><input type="submit" value="Voir ma sélection"></p>
 
     </form>
-
-    <?php if (!empty($_POST)) { ?>
-
-        <h2>Titulaires : <?= count($listeTitulaires) ?></h2>
-
-        <?php foreach ($listeTitulaires as $ligneTitulaire) { ?>
-            <p><?= $ligneTitulaire ?></p>
-        <?php } ?>
-
-        <h2>Remplaçants : <?= count($listeRemplacants) ?></h2>
-
-        <?php foreach ($listeRemplacants as $ligneRemplacant) { ?>
-            <p><?= $ligneRemplacant ?></p>
-        <?php } ?>
-
-    <?php } ?>
 </body>
 </html>

@@ -16,7 +16,7 @@ function getJoueursActifs($linkpdo) {
     return $req->fetchAll();
 }
 
-// Retourne les notes d'un joueur de manière décroissante
+// Retourner les notes d'un joueur de manière décroissante (match le plus récent au plus ancien)
 function getNotesDuJoueur($linkpdo, $numLicence) {
     $req = $linkpdo->prepare('SELECT Participer.evaluation
         FROM Participer, Rencontre
@@ -27,4 +27,48 @@ function getNotesDuJoueur($linkpdo, $numLicence) {
     $req->execute(array('numLicence' => $numLicence));
 
     return $req->fetchAll();
+}
+
+// Retourner les joueurs déjà inscrits sur la feuille d'un match
+function getFeuilleEnregistree($linkpdo, $idRencontre) {
+    $req = $linkpdo->prepare('SELECT * FROM Participer
+        WHERE idRencontre = :idRencontre');
+    $req->execute(array('idRencontre' => $idRencontre));
+
+    return $req->fetchAll();
+}
+
+// Remplacer l'ancienne feuille du match par la nouvelle sélection
+function enregistrerFeuille($linkpdo, $idRencontre, $listeChoix) {
+    // 1. On efface l'ancienne feuille
+    $suppression = $linkpdo->prepare('DELETE FROM Participer
+        WHERE idRencontre = :idRencontre');
+    $suppression->execute(array('idRencontre' => $idRencontre));
+
+    // 2. On ajoute chaque joueur sélectionné
+    $ajout = $linkpdo->prepare('INSERT INTO Participer
+        (numLicence, idRencontre, titulaire, posteOccupe)
+        VALUES (:numLicence, :idRencontre, :titulaire, :posteOccupe)');
+
+    foreach ($listeChoix as $licence => $choix) {
+
+        // La base enregistre 1 pour titulaire et 0 pour remplaçant
+        $estTitulaire = 0;
+
+        if ($choix['role'] == 'Titulaire') {
+            $estTitulaire = 1;
+        }
+
+        $ajout->execute(array(
+            'numLicence'  => $licence,
+            'idRencontre' => $idRencontre,
+            'titulaire'   => $estTitulaire,
+            'posteOccupe' => $choix['poste']
+        ));
+    }
+
+    // 3. On note que la feuille du match est validée
+    $validation = $linkpdo->prepare('UPDATE Rencontre SET feuilleDeMatch = 1
+        WHERE idRencontre = :idRencontre');
+    $validation->execute(array('idRencontre' => $idRencontre));
 }
