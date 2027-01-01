@@ -57,7 +57,7 @@ Tables : `Joueur`, `Rencontre` (le « Match » du MCD, mot réservé), `Particip
 - [x] Empêcher la modification après le match
 
 ### Évaluations
-- [ ] Noter les joueurs d'un match joué
+- [x] Noter les joueurs d'un match joué
 
 ### Authentification et interface
 - [ ] Se connecter (mot de passe haché)
