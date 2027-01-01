@@ -1,8 +1,12 @@
 <?php
-require __DIR__ . '/../lib/connexion.php';
-require __DIR__ . '/../lib/rencontres.php';
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
+require('../lib/connexion.php');
+require('../lib/rencontres.php');
 
 /// Au premier affichage, le formulaire est vide
+$action = 'ajouterRencontre.php';
 $erreurs = array();
 $dateHeure = '';
 $nomEquipeAdverse = '';
@@ -10,30 +14,31 @@ $lieuDeRencontre = 'Domicile';
 $adressePostale = '';
 
 /// Le formulaire a été envoyé
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (isset($_POST['enregistrer'])) {
     $dateHeure = lireChamp('dateHeure');
     $nomEquipeAdverse = lireChamp('nomEquipeAdverse');
     $lieuDeRencontre = lireChamp('lieuDeRencontre');
     $adressePostale = lireChamp('adressePostale');
 
-    $erreurs = verifierRencontre($dateHeure, $nomEquipeAdverse, $lieuDeRencontre, $adressePostale);
+    $erreurs = verifierRencontre($linkpdo, $dateHeure, $nomEquipeAdverse, $lieuDeRencontre, $adressePostale);
 
     /// Aucune erreur : on enregistre, puis on retourne à la liste
-    if (count($erreurs) === 0) {
-        ajouterRencontre($linkpdo, $dateHeure, $nomEquipeAdverse, $lieuDeRencontre, $adressePostale);
-        header('Location: listeRencontres.php');
-        exit;
+    if (empty($erreurs)) {
+        try {
+            ajouterRencontre($linkpdo, $dateHeure, $nomEquipeAdverse, $lieuDeRencontre, $adressePostale);
+            header('Location: listeRencontres.php');
+            exit;
+        } catch (Exception $e) {
+            /// La base refuse une date impossible ou un texte trop long
+            $erreurs = array('Enregistrement impossible : vérifiez la date et la longueur des textes.');
+        }
     }
 }
+
+/// Affichage de la page
+$titre = 'Ajouter un match';
+include('../include/header.php');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter un match</title>
-</head>
-<body>
     <h1>Ajouter un match</h1>
-    <?php require __DIR__ . '/../lib/formulaireRencontre.php'; ?>
-</body>
-</html>
+    <?php require('../lib/formulaireRencontre.php'); ?>
+<?php include('../include/footer.php'); ?>

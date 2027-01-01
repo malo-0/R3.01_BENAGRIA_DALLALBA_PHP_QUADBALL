@@ -1,23 +1,22 @@
 <?php
-/// Partir du dossier joueurs pour descendre dans lib (le . colle les deux textes)
-/// Pour que le chemin reste juste pour le binôme, où que soit installé le projet
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
+/// Les chemins partent du dossier joueurs : ../ remonte à la racine du projet
 
 /// Connexion à la base (crée la variable $linkpdo)
-require __DIR__ . '/../lib/connexion.php';
+require('../lib/connexion.php');
 
 /// Fonctions SQL sur les joueurs
-require __DIR__ . '/../lib/joueurs.php';
+require('../lib/joueurs.php');
 
 /// Récupérer tous les joueurs dans un tableau
 $joueurs = getJoueurs($linkpdo);
+
+/// Affichage de la page
+$titre = 'Liste des joueurs';
+include('../include/header.php');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des joueurs</title>
-</head>
-<body>
     <h1>Liste des joueurs</h1>
     <p><a href="ajouterJoueur.php">Ajouter un joueur</a></p>
 
@@ -63,5 +62,4 @@ $joueurs = getJoueurs($linkpdo);
             <?php } // fin de la boucle ?>
 
         </table>
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

@@ -1,6 +1,9 @@
 <?php
-require __DIR__ . '/../lib/connexion.php';
-require __DIR__ . '/../lib/joueurs.php';
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
+require('../lib/connexion.php');
+require('../lib/joueurs.php');
 
 // Pas de numéro de licence dans l'adresse : retour à la liste
 if (empty($_GET['numLicence'])) {
@@ -63,19 +66,18 @@ $statutActuel = $joueurAModifier['statut'];
 $listePostes = array('Gardien', 'Poursuiveur', 'Batteur', 'Attrapeur');
 $listeStatuts = array('Actif', 'Blesse', 'Suspendu', 'Absent');
 
+/// Affichage de la page
+$titre = 'Modifier un joueur';
+include('../include/header.php');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Modifier un joueur</title>
-</head>
-<body>
     <h1>Modifier un joueur</h1>
     <p>Licence : <?= htmlspecialchars($joueurAModifier['numLicence']) ?></p>
-    <p><?= $messageErreur ?></p>
+    <?php if (!empty($messageErreur)) { ?>
+        <p class="erreur"><?= $messageErreur ?></p>
+    <?php } ?>
 
-    <form method="post">
+    <form action="modifierJoueur.php?numLicence=<?= htmlspecialchars($joueurAModifier['numLicence']) ?>" method="post">
+        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
         <p>Nom : <input type="text" name="nom" maxlength="50" required
             value="<?= htmlspecialchars($joueurAModifier['nom']) ?>"></p>
         <p>Prénom : <input type="text" name="prenom" maxlength="50" required
@@ -121,5 +123,4 @@ $listeStatuts = array('Actif', 'Blesse', 'Suspendu', 'Absent');
     </form>
 
     <p><a href="listeJoueurs.php">Retour à la liste</a></p>
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

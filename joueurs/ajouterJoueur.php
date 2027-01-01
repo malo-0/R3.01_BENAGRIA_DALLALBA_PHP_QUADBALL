@@ -1,7 +1,10 @@
 <?php
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
 // Connexion à la base et fonctions sur les joueurs
-require __DIR__ . '/../lib/connexion.php';
-require __DIR__ . '/../lib/joueurs.php';
+require('../lib/connexion.php');
+require('../lib/joueurs.php');
 
 // Message d'erreur, vide au départ
 $erreur = '';
@@ -31,7 +34,7 @@ if (!empty($_POST)) {
             );
 
             try {
-                ajouterJoueur($linkpdo, $joueurAModifier);
+                ajouterJoueurs($linkpdo, $joueur);
                 // Redirection vers la liste, puis arrêt du script
                 header('Location: listeJoueurs.php');
                 exit;
@@ -43,19 +46,19 @@ if (!empty($_POST)) {
         $erreur = 'Tous les champs sont obligatoires.';
     }
 }
-?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter un joueur</title>
-</head>
-<body>
-    <h1>Ajouter un joueur</h1>
-    <p><?= $erreur ?></p>
 
-    <?php // Sans action, le formulaire est envoyé à cette même page ?>
-    <form method="post">
+/// Affichage de la page
+$titre = 'Ajouter un joueur';
+include('../include/header.php');
+?>
+    <h1>Ajouter un joueur</h1>
+    <?php if (!empty($erreur)) { ?>
+        <p class="erreur"><?= $erreur ?></p>
+    <?php } ?>
+
+    <?php // Le formulaire est envoyé à cette même page ?>
+    <form action="ajouterJoueur.php" method="post">
+        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
         <p>Licence : <input type="text" name="numLicence" maxlength="20" required></p>
         <p>Nom : <input type="text" name="nom" maxlength="50" required></p>
         <p>Prénom : <input type="text" name="prenom" maxlength="50" required></p>
@@ -82,5 +85,4 @@ if (!empty($_POST)) {
     </form>
 
     <p><a href="listeJoueurs.php">Retour à la liste</a></p>
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

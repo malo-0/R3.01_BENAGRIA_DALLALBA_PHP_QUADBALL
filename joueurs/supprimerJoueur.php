@@ -1,6 +1,9 @@
 <?php
-require __DIR__ . '/../lib/connexion.php';
-require __DIR__ . '/../lib/joueurs.php';
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
+require('../lib/connexion.php');
+require('../lib/joueurs.php');
 
 // Si pas de numéro de licence dans l'adresse alors retour à la liste
 if (empty($_GET['numLicence'])) {
@@ -30,14 +33,11 @@ if (!empty($_POST['confirmation']) && $suppressionPossible) {
     header('Location: listeJoueurs.php');
     exit;
 }
+
+/// Affichage de la page
+$titre = 'Supprimer un joueur';
+include('../include/header.php');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Supprimer un joueur</title>
-</head>
-<body>
     <h1>Supprimer un joueur</h1>
 
     <?php
@@ -45,7 +45,8 @@ if (!empty($_POST['confirmation']) && $suppressionPossible) {
 
             <p>Voulez-vous vraiment supprimer <?= $nomComplet ?> ?</p>
 
-            <form method="post">
+            <form action="supprimerJoueur.php?numLicence=<?= htmlspecialchars($licenceASupprimer) ?>" method="post">
+                <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
                 <input type="submit" name="confirmation" value="Oui, supprimer">
             </form>
 
@@ -56,5 +57,4 @@ if (!empty($_POST['confirmation']) && $suppressionPossible) {
     <?php } ?>
 
     <p><a href="listeJoueurs.php">Retour à la liste</a></p>
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

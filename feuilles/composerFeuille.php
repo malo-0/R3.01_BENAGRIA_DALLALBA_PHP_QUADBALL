@@ -1,6 +1,9 @@
 <?php
-require __DIR__ . '/../lib/connexion.php';
-require __DIR__ . '/../lib/participations.php';
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
+require('../lib/connexion.php');
+require('../lib/participations.php');
 
 // Véfifier que le numéro du match est dans l'adresse
 if (empty($_GET['idRencontre'])) {
@@ -87,16 +90,26 @@ if (empty($_POST)) {
     }
 
     // On compare, poste par poste
+    $i = 0;
+
     foreach ($nombreExige as $poste => $nombre) {
 
         if ($nombreChoisi[$poste] != $nombre) {
-            $listeErreurs[] = $poste . ' : ' . $nombreChoisi[$poste]
+            $listeErreurs[$i] = $poste . ' : ' . $nombreChoisi[$poste]
                 . ' titulaire(s) choisi(s), il en faut ' . $nombre . '.';
+            $i++;
         }
     }
 
-    if (count($listeChoix) > 21) {
-        $listeErreurs[] = 'Une feuille de match contient 21 joueurs au maximum.';
+    // Nombre total de joueurs choisis
+    $nombreJoueurs = 0;
+
+    foreach ($listeChoix as $choix) {
+        $nombreJoueurs++;
+    }
+
+    if ($nombreJoueurs > 21) {
+        $listeErreurs[$i] = 'Une feuille de match contient 21 joueurs au maximum.';
     }
 
     // Aucune erreur : on enregistre, puis on recharge la page
@@ -108,35 +121,25 @@ if (empty($_POST)) {
     }
 }
 
+/// Affichage de la page
+$titre = 'Composer la feuille de match';
+include('../include/header.php');
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Composer la feuille de match</title>
-
-    <style>
-        table, th, td {
-            border: 1px solid black;
-        }
-    </style>
-</head>
-<body>
     <h1>Feuille de match contre <?= $nomAdversaire ?></h1>
     <p>Date : <?= $rencontreChoisie['dateHeure'] ?></p>
 
     <?php
         if (!empty($_GET['enregistre'])) { ?>
-            <p>La feuille de match est enregistrée.</p>
+            <p class="succes">La feuille de match est enregistrée.</p>
         <?php } ?>
 
         <?php
         foreach ($listeErreurs as $messageErreur) { ?>
-            <p><?= $messageErreur ?></p>
+            <p class="erreur"><?= $messageErreur ?></p>
         <?php } ?>
 
-    <form method="post">
+    <form action="composerFeuille.php?idRencontre=<?= $idRencontre ?>" method="post">
+        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
 
     <table>
 
@@ -165,8 +168,9 @@ if (empty($_POST)) {
                 $posteChoisi = $joueurActif['poste'];
 
                 if (!empty($listeChoix[$licence])) {
-                    $roleChoisi = $listeChoix[$licence]['role'];
-                    $posteChoisi = $listeChoix[$licence]['poste'];
+                    $choix = $listeChoix[$licence];
+                    $roleChoisi = $choix['role'];
+                    $posteChoisi = $choix['poste'];
                 }
             ?>
 
@@ -226,5 +230,4 @@ if (empty($_POST)) {
     <p><input type="submit" value="Voir ma sélection"></p>
 
     </form>
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

@@ -13,8 +13,16 @@ Création du MCD, validé par Monsieur PIQUE
 2. Exécuter `sql/bdd.sql` dans Beekeeper (crée la base `Projet_PHP` et ses données de test).
    Attention : cela efface la base `Projet_PHP` existante.
 3. Copier `lib/config_sans_mdp.php` en `lib/config.php` et y mettre son mot de passe MySQL.
-4. Vérifier que `extension=pdo_mysql` est activée dans `php.ini`.
-5. Ouvrir http://localhost/Projet_PHP/joueurs/listeJoueurs.php
+4. Vérifier que `extension=pdo_mysql` et `extension=openssl` sont activées dans `php.ini`, puis redémarrer Apache.
+5. Bloquer l'accès aux dossiers `sql` et `.git` depuis le navigateur :
+   - ajouter à la fin de `C:\Apache24\conf\httpd.conf`, puis redémarrer Apache :
+     ```
+     <Directory "${SRVROOT}/htdocs/Projet_PHP">
+         AllowOverride AuthConfig
+     </Directory>
+     ```
+   - copier `sql/.htaccess` dans le dossier `.git` (Git ne le fait pas tout seul).
+6. Ouvrir http://localhost/Projet_PHP/login.php et se connecter avec l'identifiant et le mot de passe écrits dans `lib/identifiants.php`.
 
 ## Organisation
 - `lib` : library où sont rangées les fonctions qui sont réutilisables
@@ -24,10 +32,17 @@ Création du MCD, validé par Monsieur PIQUE
    - `lib/joueurs.php` : fonctions SQL sur les joueurs
    - `lib/rencontres.php` : fonctions SQL sur les matchs
    - `lib/participations.php` : fonctions SQL sur les feuilles de match
+   - `lib/formulaireRencontre.php` : formulaire commun à l'ajout et à la modification d'un match
+   - `lib/identifiants.php` : identifiant et mot de passe de l'entraîneur, définis à l'avance
+   - `lib/verifSession.php` : bloque les pages si l'entraîneur n'est pas connecté, vérifie le jeton CSRF
+- `login.php` et `deconnexion.php` : connexion et déconnexion
+- `include/` : en-tête, menu et pied de page communs
+- `css/style.css` : mise en forme
 - `joueurs/` : lister, ajouter, modifier et supprimer les joueurs
 - `rencontres/` : lister, ajouter, modifier, supprimer les matchs et saisir les résultats
 - `feuilles/` : composer et consulter les feuilles de match
 - `sql/bdd.sql` : structure de la base et jeu de données
+- `sql/.htaccess` : interdit d'ouvrir le dossier `sql` depuis le navigateur
 
 ## Base de données
 Tables : `Joueur`, `Rencontre` (le « Match » du MCD, mot réservé), `Participer`, `Commentaire`.
@@ -41,11 +56,11 @@ Tables : `Joueur`, `Rencontre` (le « Match » du MCD, mot réservé), `Particip
 - [x] Supprimer un joueur (seulement s'il n'a participé à aucun match)
 
 ### Matchs
-- [ ] Lister les matchs
-- [ ] Ajouter un match
-- [ ] Modifier un match à venir (pas de date dans le passé)
-- [ ] Supprimer un match à venir
-- [ ] Saisir le résultat d'un match joué
+- [x] Lister les matchs
+- [x] Ajouter un match
+- [x] Modifier un match à venir (pas de date dans le passé)
+- [x] Supprimer un match à venir
+- [x] Saisir le résultat d'un match joué
 
 ### Feuille de match
 - [x] Composer la feuille d'un match à venir (joueurs actifs, titulaires, remplaçants, postes)
@@ -60,8 +75,8 @@ Tables : `Joueur`, `Rencontre` (le « Match » du MCD, mot réservé), `Particip
 - [x] Noter les joueurs d'un match joué
 
 ### Authentification et interface
-- [ ] Se connecter (mot de passe haché)
-- [ ] Se déconnecter
-- [ ] Protéger toutes les pages
-- [ ] Menu de navigation
-- [ ] Mise en forme CSS
+- [x] Se connecter (identifiant et mot de passe définis à l'avance)
+- [x] Se déconnecter
+- [x] Protéger toutes les pages
+- [x] Menu de navigation
+- [x] Mise en forme CSS

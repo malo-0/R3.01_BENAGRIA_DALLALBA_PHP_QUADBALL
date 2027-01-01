@@ -1,6 +1,9 @@
 <?php
-require __DIR__ . '/../lib/connexion.php';
-require __DIR__ . '/../lib/participations.php';
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
+require('../lib/connexion.php');
+require('../lib/participations.php');
 
 // Le numéro du match doit être dans l'adresse
 if (empty($_GET['idRencontre'])) {
@@ -19,21 +22,11 @@ $listeParticipants = getDetailFeuille($linkpdo, $idRencontre);
 
 // La feuille n'est modifiable que si le match n'a pas encore eu lieu
 $matchAVenir = ($rencontreChoisie['dateHeure'] > date('Y-m-d H:i:s'));
+
+/// Affichage de la page
+$titre = 'Feuille de match';
+include('../include/header.php');
 ?>
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Feuille de match</title>
-
-    <style>
-        table, th, td {
-            border: 1px solid black;
-        }
-    </style>
-</head>
-<body>
     <h1>Feuille de match contre <?= $nomAdversaire ?></h1>
     <p>Date : <?= $rencontreChoisie['dateHeure'] ?></p>
 
@@ -98,5 +91,4 @@ $matchAVenir = ($rencontreChoisie['dateHeure'] > date('Y-m-d H:i:s'));
             </p>
     <?php } ?>
 
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

@@ -1,25 +1,28 @@
 <?php
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
 /// Connexion à la base (crée la variable $linkpdo)
-require __DIR__ . '/../lib/connexion.php';
+require('../lib/connexion.php');
 
 /// Fonctions SQL sur les rencontres
-require __DIR__ . '/../lib/rencontres.php';
+require('../lib/rencontres.php');
 
 /// Récupérer toutes les rencontres dans un tableau
 $rencontres = getRencontres($linkpdo);
-?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Liste des matchs</title>
-</head>
-<body>
+/// Textes à afficher pour les lieux et les résultats
+$listeLieux = getLieux();
+$listeResultats = getResultats();
+
+/// Affichage de la page
+$titre = 'Liste des matchs';
+include('../include/header.php');
+?>
     <h1>Liste des matchs</h1>
     <p><a href="ajouterRencontre.php">Ajouter un match</a></p>
 
-    <table border="1">
+    <table>
         <?php // Ligne d'en-tête : les titres des colonnes ?>
         <tr>
             <th>Date et heure</th><th>Équipe adverse</th><th>Lieu</th><th>Adresse</th>
@@ -28,15 +31,15 @@ $rencontres = getRencontres($linkpdo);
         <?php // Une ligne par match : $data contient le match en cours ?>
         <?php foreach ($rencontres as $data) { ?>
         <tr>
-            <?php // MySQL donne 2027-01-16 15:00:00, on affiche 16/01/2027 15:00 ?>
-            <td><?= date('d/m/Y H:i', strtotime($data['dateHeure'])) ?></td>
+            <?php // MySQL donne 2027-01-16 15:00:00, dateAffichee contient 16/01/2027 15:00 ?>
+            <td><?= $data['dateAffichee'] ?></td>
             <td><?= htmlspecialchars($data['nomEquipeAdverse']) ?></td>
-            <td><?= getLieux()[$data['lieuDeRencontre']] ?></td>
+            <td><?= $listeLieux[$data['lieuDeRencontre']] ?></td>
             <td><?= htmlspecialchars($data['adressePostale']) ?></td>
             <td>
                 <?php // Le résultat est vide (NULL) tant qu'il n'a pas été saisi
-                if ($data['resultat'] !== null) {
-                    echo getResultats()[$data['resultat']];
+                if (!empty($data['resultat'])) {
+                    echo $listeResultats[$data['resultat']];
                 } elseif ($data['estPassee'] == 1) {
                     echo 'À saisir';
                 } else {
@@ -68,5 +71,4 @@ $rencontres = getRencontres($linkpdo);
         </tr>
         <?php } // fin de la boucle ?>
     </table>
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

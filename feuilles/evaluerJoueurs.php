@@ -1,6 +1,9 @@
 <?php
-require __DIR__ . '/../lib/connexion.php';
-require __DIR__ . '/../lib/participations.php';
+/// Page réservée à l'entraîneur connecté
+require('../lib/verifSession.php');
+
+require('../lib/connexion.php');
+require('../lib/participations.php');
 
 // Le numéro du match doit être dans l'adresse
 if (empty($_GET['idRencontre'])) {
@@ -41,17 +44,14 @@ if (!empty($_POST)) {
     exit;
 }
 
+/// Affichage de la page
+$titre = 'Noter les joueurs';
+include('../include/header.php');
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Noter les joueurs</title>
-</head>
-<body>
     <h1>Noter les joueurs du match contre <?= $nomAdversaire ?></h1>
 
-    <form method="post">
+    <form action="evaluerJoueurs.php?idRencontre=<?= $idRencontre ?>" method="post">
+        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
 
         <?php foreach ($listeParticipants as $participant) { ?>
 
@@ -89,5 +89,4 @@ if (!empty($_POST)) {
     </form>
 
     <p><a href="consulterFeuille.php?idRencontre=<?= $idRencontre ?>">Retour à la feuille</a></p>
-</body>
-</html>
+<?php include('../include/footer.php'); ?>

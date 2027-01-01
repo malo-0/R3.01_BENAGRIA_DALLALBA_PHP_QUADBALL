@@ -1,8 +1,8 @@
-DROP DATABASE IF EXISTS PROJET_PHP;
-CREATE DATABASE PROJET_PHP CHARACTER SET utf8mb4;
-USE PROJET_PHP;
+DROP DATABASE IF EXISTS Projet_PHP;
+CREATE DATABASE Projet_PHP CHARACTER SET utf8mb4;
+USE Projet_PHP;
 
-CREATE TABLE JOUEUR (
+CREATE TABLE Joueur (
     numLicence    VARCHAR(20) PRIMARY KEY,
     nom           VARCHAR(50) NOT NULL,
     prenom        VARCHAR(50) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE JOUEUR (
     poids         INT NOT NULL    -- en kg
 );
 
-CREATE TABLE RENCONTRE (
+CREATE TABLE Rencontre (
     idRencontre      INT AUTO_INCREMENT PRIMARY KEY,
     dateHeure        DATETIME NOT NULL,
     nomEquipeAdverse VARCHAR(100) NOT NULL,
@@ -23,28 +23,28 @@ CREATE TABLE RENCONTRE (
     feuilleDeMatch   BOOLEAN NOT NULL DEFAULT FALSE        -- feuille validée ?
 );
 
-CREATE TABLE COMMENTAIRE (
+CREATE TABLE Commentaire (
     idCommentaire   INT AUTO_INCREMENT,
     numLicence      VARCHAR(20) NOT NULL,
     dateCommentaire DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     texte           TEXT NOT NULL,
     PRIMARY KEY (idCommentaire, numLicence),
-    FOREIGN KEY (numLicence) REFERENCES JOUEUR(numLicence) ON DELETE CASCADE
+    FOREIGN KEY (numLicence) REFERENCES Joueur(numLicence) ON DELETE CASCADE
 );
 
-CREATE TABLE PARTICIPER (
+CREATE TABLE Participer (
     numLicence  VARCHAR(20),
     idRencontre INT,
     titulaire   BOOLEAN NOT NULL,
     posteOccupe ENUM('Gardien', 'Poursuiveur', 'Batteur', 'Attrapeur') NOT NULL,
     evaluation  INT CHECK (evaluation BETWEEN 1 AND 5),    -- vide avant le match
     PRIMARY KEY (numLicence, idRencontre),
-    FOREIGN KEY (numLicence) REFERENCES JOUEUR(numLicence),
-    FOREIGN KEY (idRencontre) REFERENCES RENCONTRE(idRencontre)
+    FOREIGN KEY (numLicence) REFERENCES Joueur(numLicence),
+    FOREIGN KEY (idRencontre) REFERENCES Rencontre(idRencontre)
 );
 
 -- Les 4 derniers (LIC013 à LIC016) n'ont aucune participation pour tester la suppression
-INSERT INTO JOUEUR VALUES
+INSERT INTO Joueur VALUES
 ('LIC001', 'Potter',     'Harry',     'Attrapeur',  'Actif',    '1980-07-31', 175, 68),
 ('LIC002', 'Weasley',    'Ron',       'Gardien',    'Actif',    '1980-03-01', 185, 76),
 ('LIC003', 'Bell',       'Katie',     'Poursuiveur','Actif',    '1978-11-15', 168, 59),
@@ -67,14 +67,14 @@ INSERT INTO JOUEUR VALUES
 -- 1 : match passé, feuille validée, résultat renseigné (notes présentes)
 -- 2 : match passé, résultat NULL (pour tester "Saisir le résultat d'un match joué")
 -- 3 & 4 : matchs à venir (pour tester composition, modif, suppression, vérif effectif)
-INSERT INTO RENCONTRE VALUES
+INSERT INTO Rencontre VALUES
 (1, '2026-11-14 14:30:00', 'Serpentard HC',      'Domicile',  'Terrain de Quidditch de Poudlard, Écosse', 'Victoire', TRUE),
 (2, '2026-12-19 16:00:00', 'Serdaigle Quidditch', 'Exterieur', 'Stade Nord de Poudlard, Écosse',           NULL,       TRUE),
 (3, '2027-02-06 15:00:00', 'Poufsouffle Club',    'Domicile',  'Terrain de Quidditch de Poudlard, Écosse', NULL,       FALSE),
 (4, '2027-03-20 17:00:00', 'Puddlemere United',   'Exterieur', 'Stade de Puddlemere, Angleterre',          NULL,       FALSE);
 
 -- Match 1 : 7 titulaires + 1 remplaçant (évaluations renseignées)
-INSERT INTO PARTICIPER VALUES
+INSERT INTO Participer VALUES
 ('LIC012', 1, TRUE,  'Gardien',     5),
 ('LIC003', 1, TRUE,  'Poursuiveur', 4),
 ('LIC004', 1, TRUE,  'Poursuiveur', 4),
@@ -85,7 +85,7 @@ INSERT INTO PARTICIPER VALUES
 ('LIC008', 1, FALSE, 'Poursuiveur', 4);
 
 -- Match 2 : match joué sans résultat encore saisi (évaluations partielles / à compléter)
-INSERT INTO PARTICIPER VALUES
+INSERT INTO Participer VALUES
 ('LIC002', 2, TRUE,  'Gardien',     3),
 ('LIC003', 2, TRUE,  'Poursuiveur', 4),
 ('LIC005', 2, TRUE,  'Poursuiveur', 4),
@@ -96,14 +96,14 @@ INSERT INTO PARTICIPER VALUES
 ('LIC007', 2, TRUE,  'Batteur',     3);
 
 -- Match 3 : feuille en cours de préparation (non validée, pas d'évaluation)
-INSERT INTO PARTICIPER VALUES
+INSERT INTO Participer VALUES
 ('LIC002', 3, TRUE,  'Gardien',     NULL),
 ('LIC003', 3, TRUE,  'Poursuiveur', NULL),
 ('LIC008', 3, TRUE,  'Poursuiveur', NULL),
 ('LIC006', 3, TRUE,  'Batteur',     NULL),
 ('LIC001', 3, TRUE,  'Attrapeur',   NULL);
 
-INSERT INTO COMMENTAIRE (numLicence, texte) VALUES
+INSERT INTO Commentaire (numLicence, texte) VALUES
 ('LIC001', 'Réflexes exceptionnels sur le Vif d''or, très bon capitaine.'),
 ('LIC002', 'Manque parfois de confiance sous la pluie, mais progresse.'),
 ('LIC007', 'Coup de Cognard à l''entraînement, repos conseillé.'),
