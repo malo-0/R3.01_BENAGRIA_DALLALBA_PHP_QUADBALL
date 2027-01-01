@@ -88,5 +88,15 @@ $matchAVenir = ($rencontreChoisie['dateHeure'] > date('Y-m-d H:i:s'));
             </a>
         </p>
     <?php } ?>
+
+    <?php
+        if (!$matchAVenir && !empty($listeParticipants)) { ?>
+            <p>
+                <a href="evaluerJoueurs.php?idRencontre=<?= $idRencontre ?>">
+                    Noter les joueurs
+                </a>
+            </p>
+    <?php } ?>
+
 </body>
 </html>

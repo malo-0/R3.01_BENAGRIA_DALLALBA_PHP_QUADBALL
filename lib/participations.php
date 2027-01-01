@@ -73,9 +73,9 @@ function enregistrerFeuille($linkpdo, $idRencontre, $listeChoix) {
     $validation->execute(array('idRencontre' => $idRencontre));
 }
 
-// Retourne la feuille d'un match avec les noms des joueurs, titulaires en premier
+// Retourner la feuille d'un match avec les noms des joueurs, titulaires en premier
 function getDetailFeuille($linkpdo, $idRencontre) {
-    $req = $linkpdo->prepare('SELECT Joueur.nom, Joueur.prenom,
+    $req = $linkpdo->prepare('SELECT Participer.numLicence, Joueur.nom, Joueur.prenom,
             Participer.titulaire, Participer.posteOccupe, Participer.evaluation
         FROM Participer, Joueur
         WHERE Participer.numLicence = Joueur.numLicence
@@ -84,4 +84,18 @@ function getDetailFeuille($linkpdo, $idRencontre) {
     $req->execute(array('idRencontre' => $idRencontre));
 
     return $req->fetchAll();
+}
+
+// Enregistrer la note d'un joueur pour un match
+function enregistrerNote($linkpdo, $idRencontre, $numLicence, $note) {
+    $req = $linkpdo->prepare('UPDATE Participer
+        SET evaluation = :evaluation
+        WHERE idRencontre = :idRencontre
+        AND numLicence = :numLicence');
+
+    $req->execute(array(
+        'evaluation'  => $note,
+        'idRencontre' => $idRencontre,
+        'numLicence'  => $numLicence
+    ));
 }
